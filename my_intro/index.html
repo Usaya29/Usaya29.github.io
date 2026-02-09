@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+  <!-- 모바일 화면 크기에 맞게 조정해주는 필수 메타 태그 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta charset="UTF-8" />
+
+  <!-- 브라우저 탭에 보이는 제목 -->
+  <title>Linye | Night Sky</title>
+
+  <!-- CSS 파일 연결 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================= -->
+  <!-- 밤하늘 별 배경 레이어 -->
+  <!-- 화면 전체를 덮는 장식용 div -->
+  <!-- ========================= -->
+  <div class="stars"></div>
+
+  <!-- ========================= -->
+  <!-- 메인 히어로 섹션 -->
+  <!-- 첫 화면에 꽉 차게 보이는 영역 -->
+  <!-- ========================= -->
+  <section class="hero">
+    <h1>유사야</h1>
+    <p class="subtitle">
+      게임을 좋아하는 감성적인 창작자
+    </p>
+  </section>
+
+  <!-- ========================= -->
+  <!-- 자기소개 섹션 -->
+  <!-- reveal 클래스 → 스크롤 애니메이션용 -->
+  <!-- ========================= -->
+  <section class="about reveal">
+    <h2>About</h2>
+    <p>
+      자캐 홈페이지, 개인 홈페이지 제작 위주로 합니다!
+    </p>
+  </section>
+
+  <!-- ========================= -->
+  <!-- 작업 / 관심사 섹션 -->
+  <!-- ========================= -->
+  <section class="works reveal">
+    <h2>Works</h2>
+    <ul>
+      <li>홈페이지 제작 및 꾸미기</li>
+    </ul>
+  </section>
+
+  <!-- ========================= -->
+  <!-- 프로필 카드 섹션 -->
+  <!-- 나중에 자캐 카드로 그대로 재사용 가능 -->
+  <!-- ========================= -->
+  <section class="profile-card reveal">
+    <h2>Profile</h2>
+
+    <div class="card">
+
+      <!-- 프로필 이미지 -->
+      <img src="images/profile.jpg" alt="프로필 이미지" class="profile-img" />
+      <h3>유사야</h3>
+      <p class="role">Gamer / Creator / World Builder</p>
+      <p class="desc">
+        게임을 좋아하는 초보 코딩러!
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- 배경음악 -->
+  <!-- ========================= -->
+  <audio id="bgm" loop>
+    <source src="music/bgm.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ========================= -->
+  <!-- 배경음악 ON / OFF 버튼 -->
+  <!-- ========================= -->
+  <button id="music-btn">🎵</button>
+
+  <!-- 음량 조절 -->
+  <input
+  type="range"
+  id="volume"
+  min="0"
+  max="1"
+  step="0.01"
+  value="0.7"
+  />
+
+
+  <!-- JS 파일 연결 (스크롤 애니메이션 담당) -->
+  <script src="script.js"></script>
+</body>
+</html>

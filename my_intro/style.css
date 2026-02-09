@@ -1,0 +1,296 @@
+/* ========================= */
+/* 공통 색상 변수 */
+/* ========================= */
+:root {
+  --purple: #b18cff;
+  --purple-soft: #8a6cff;
+}
+
+/* ========================= */
+/* 전체 페이지 기본 설정 */
+/* ========================= */
+body {
+  margin: 0;
+  font-family: 'Pretendard', sans-serif;
+
+  /* 밤하늘 느낌의 그라데이션 배경 */
+  background: radial-gradient(
+    ellipse at top,
+    #1b102f 0%,
+    #0b0616 60%
+  );
+
+  color: #f2eefe;
+  line-height: 1.7;
+}
+
+/* ========================= */
+/* 별 배경 레이어 */
+/* ========================= */
+.stars {
+  position: fixed;        /* 스크롤해도 고정 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  /* 클릭이나 선택 방해하지 않게 */
+  pointer-events: none;
+
+  /* 점 형태의 별 여러 개 */
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 80% 40%, white, transparent),
+    radial-gradient(1px 1px at 50% 80%, white, transparent),
+    radial-gradient(1px 1px at 70% 20%, white, transparent);
+
+  /* 별이 은은하게 깜빡이게 */
+  animation: twinkle 6s infinite alternate;
+  opacity: 0.6;
+}
+
+/* 별 반짝임 애니메이션 */
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to   { opacity: 0.7; }
+}
+
+/* ========================= */
+/* 섹션 공통 여백 */
+/* ========================= */
+section {
+  padding: 100px 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* ========================= */
+/* 히어로 섹션 */
+/* ========================= */
+.hero {
+  height: 100vh;                /* 화면 높이 꽉 채움 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  letter-spacing: 3px;
+  color: var(--purple);
+}
+
+.subtitle {
+  opacity: 0.75;
+  font-size: 1.15rem;
+  margin-top: 14px;
+}
+
+/* ========================= */
+/* 제목 스타일 */
+/* ========================= */
+h2 {
+  color: var(--purple-soft);
+  margin-bottom: 12px;
+}
+
+/* 제목 아래 감성 밑줄 */
+h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--purple-soft);
+  margin-top: 6px;
+  opacity: 0.6;
+}
+
+/* ========================= */
+/* Works 리스트 */
+/* ========================= */
+.works ul {
+  list-style: none;
+  padding: 0;
+}
+
+.works li {
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+/* ========================= */
+/* 프로필 카드 */
+/* ========================= */
+.profile-card {
+  text-align: center;
+}
+
+.card {
+  margin-top: 30px;
+  padding: 30px;
+  border-radius: 16px;
+
+  /* 보라색 반투명 배경 */
+  background: rgba(177, 140, 255, 0.08);
+
+  /* 유리처럼 흐릿하게 */
+  backdrop-filter: blur(8px);
+
+  /* 은은한 보라빛 그림자 */
+  box-shadow: 0 0 30px rgba(177, 140, 255, 0.15);
+}
+
+.card h3 {
+  color: var(--purple);
+  font-size: 1.8rem;
+}
+
+.role {
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ========================= */
+/* 스크롤 등장 애니메이션 */
+/* ========================= */
+
+/* 처음엔 안 보이게 */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+/* 화면에 들어오면 보이게 */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================= */
+/* 프로필 이미지 */
+/* ========================= */
+.profile-img {
+  width: 140px;               /* 이미지 크기 */
+  height: 140px;
+  object-fit: cover;          /* 찌그러짐 방지 */
+  border-radius: 50%;         /* 동그랗게 */
+  margin-bottom: 20px;
+
+  /* 보라색 테두리 + 글로우 */
+  border: 2px solid var(--purple);
+  box-shadow: 0 0 20px rgba(177, 140, 255, 0.4);
+}
+
+/* ========================= */
+/* 프로필 이미지 hover 효과 */
+/* ========================= */
+.profile-img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  /* ↑ hover될 때 부드럽게 변하도록 */
+}
+
+.profile-img:hover {
+  transform: scale(1.08);
+  /* ↑ 살짝 확대 */
+
+  box-shadow: 0 0 30px rgba(177, 140, 255, 0.7);
+  /* ↑ 보라빛 강조 */
+}
+
+/* ========================= */
+/* 음악 버튼 */
+/* ========================= */
+#music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+
+  background: rgba(177, 140, 255, 0.15);
+  border: 1px solid var(--purple);
+  color: var(--purple);
+
+  padding: 12px 14px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+#music-btn:hover {
+  background: rgba(177, 140, 255, 0.3);
+}
+
+/* ========================= */
+/* 📱 모바일 반응형 스타일 */
+/* ========================= */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px; /* 모바일에서 글씨 살짝 작게 */
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  img {
+    width: 100%;   /* 이미지 화면에 맞게 */
+    height: auto;
+  }
+
+  #music-btn {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ========================= */
+/* 🌠 별 배경 애니메이션 */
+/* ========================= */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: moveStar linear infinite;
+}
+
+@keyframes moveStar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* ========================= */
+/* 🎚️ 음량 슬라이더 */
+/* ========================= */
+#volume {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 100px;
+}
